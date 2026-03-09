@@ -35,12 +35,38 @@ button.addEventListener("click", function() {
     const taskText = input.value;
     console.log(taskText);
 
+    if (taskText === "" ) return;
+
     //Crear elemento de tarea
     const taskItem = document.createElement("div");
     taskItem.classList.add("task-item");
 
+    const taskLeft = document.createElement("div");
+    taskLeft.classList.add("task-left");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    const span = document.createElement("span");
+    span.textContent = taskText;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Eliminar";
+    deleteButton.classList.add("delete-btn");
+
+    deleteButton.addEventListener("click", function() {
+      taskItem.remove();
+    });
+
+    //Estructura HTML de cada tarea
+    taskLeft.appendChild(checkbox);
+    taskLeft.appendChild(span);
+
+    taskItem.appendChild(taskLeft);
+    taskItem.appendChild(deleteButton);
+
     //Insertar el texto dentro del elemento
-    taskItem.textContent = taskText;
+    //taskItem.textContent = taskText;
 
     //Agregar la tarea al Dashboard
     taskList.appendChild(taskItem)
