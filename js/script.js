@@ -31,7 +31,26 @@ cuando ocurre una acción del usuario.
 */
 
 button.addEventListener("click", function() {
-    //Guardamos el texto que escribio el usuario
+    createTask();
+});
+
+input.addEventListener("keypress", function(tecla) {
+   if(tecla.key === "Enter") {
+      createTask();
+   }
+});
+
+function updateStats() {
+   const tasks = document.querySelectorAll(".task-item");
+   const completed = document.querySelectorAll(".task-item.completed");
+
+   totalTasks.textContent = tasks.length;
+   completedTasks.textContent = completed.length;
+   pendingTasks.textContent = tasks.length - completedTasks.length;
+}
+
+function createTask() {
+   //Guardamos el texto que escribio el usuario
     const taskText = input.value;
     console.log(taskText);
 
@@ -56,7 +75,13 @@ button.addEventListener("click", function() {
 
     deleteButton.addEventListener("click", function() {
       taskItem.remove();
+      updateStats();
     });
+
+    checkbox.addEventListener("change", function() {
+      taskItem.classList.toggle("completed")
+      updateStats();
+    })
 
     //Estructura HTML de cada tarea
     taskLeft.appendChild(checkbox);
@@ -73,4 +98,6 @@ button.addEventListener("click", function() {
 
     //Limpiar input
     input.value = "";
-});
+
+    updateStats();
+}
