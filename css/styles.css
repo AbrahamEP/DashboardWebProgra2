@@ -84,3 +84,24 @@ button:hover {
     text-decoration: line-through;
     opacity: 0.6;
 }
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.delete-btn {
+    background: #4f46e5;
+}
+.delete-btn:hover {
+    background: #1f2937;
+}
+
+.task-stats {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 12px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}

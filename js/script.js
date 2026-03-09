@@ -16,6 +16,11 @@ const button = document.getElementById("addTaskBtn");
 // Contenedor donde aparecerán las tareas
 const taskList = document.getElementById("taskList");
 
+//Elementos de total de tareas
+const totalTasks = document.getElementById("totalTasks");
+const completedTasks = document.getElementById("completedTasks");
+const pendingTasks = document.getElementById("pendingTasks");
+
 /* ===============================
    2. ESCUCHAR EVENTO DEL BOTÓN
    =============================== */
