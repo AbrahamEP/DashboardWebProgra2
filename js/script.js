@@ -21,9 +21,49 @@ const totalTasks = document.getElementById("totalTasks");
 const completedTasks = document.getElementById("completedTasks");
 const pendingTasks = document.getElementById("pendingTasks");
 
+//Botones de ordenamiento
+const sortAZ = document.getElementById("sortAZ");
+const sortZA = document.getElementById("sortZA");
+
 /* ===============================
    2. ESCUCHAR EVENTO DEL BOTÓN
    =============================== */
+//Boton AZ
+sortAZ.addEventListener("click", function() {
+   console.log("Boton AZ pressed")
+   const tasks = Array.from( document.querySelectorAll(".task-item") );
+
+   tasks.sort(function(a,b) {
+      const textA = a.querySelector("span").textContent.toLowerCase();
+      const textB = b.querySelector("span").textContent.toLowerCase();
+      
+      return textA.localeCompare(textB);
+   });
+
+   taskList.innerHTML = "";
+
+   tasks.forEach(function(task) {
+      taskList.appendChild(task);
+   });
+
+});
+
+sortZA.addEventListener("click", function() {
+   const tasks = Array.from( document.querySelectorAll(".task-item"));
+
+   tasks.sort(function(primerPalabra, segundaPalabra) {
+      const textA = primerPalabra.querySelector("span").textContent.toLowerCase();
+      const textB = segundaPalabra.querySelector("span").textContent.toLowerCase();
+
+      return textB.localeCompare(textA);
+   });
+
+   taskList.innerHTML = "";
+
+   tasks.forEach(function(task){
+      taskList.appendChild(task);
+   });
+});
 
 /*
 addEventListener permite ejecutar código
