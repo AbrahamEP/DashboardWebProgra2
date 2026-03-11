@@ -20,6 +20,7 @@ const taskList = document.getElementById("taskList");
 const totalTasks = document.getElementById("totalTasks");
 const completedTasks = document.getElementById("completedTasks");
 const pendingTasks = document.getElementById("pendingTasks");
+const progressTasks = document.getElementById("progress");
 
 //Botones de ordenamiento
 const sortAZ = document.getElementById("sortAZ");
@@ -84,9 +85,20 @@ function updateStats() {
    const tasks = document.querySelectorAll(".task-item");
    const completed = document.querySelectorAll(".task-item.completed");
 
-   totalTasks.textContent = tasks.length;
-   completedTasks.textContent = completed.length;
-   pendingTasks.textContent = tasks.length - completed.length;
+   const total = tasks.length;
+   const done = completed.length;
+
+   totalTasks.textContent = total;
+   completedTasks.textContent = done;
+   pendingTasks.textContent = total - done;
+
+   let porcentaje = 0;
+   if(total > 0) {
+      const resultado = (done / total) * 100
+      porcentaje = Math.round(resultado);
+   }
+
+   progressTasks.textContent = porcentaje + "%"
 }
 
 function createTask() {
@@ -120,6 +132,12 @@ function createTask() {
 
     checkbox.addEventListener("change", function() {
       taskItem.classList.toggle("completed")
+
+      if(checkbox.checked) {
+         taskList.appendChild(taskItem); 
+      } else {
+         taskList.prepend(taskItem);
+      }
       updateStats();
     })
 

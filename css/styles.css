@@ -80,6 +80,10 @@ button:hover {
     font-size: 0.95rem;
 }
 
+.task-item:hover .delete-btn{
+    display: block;
+}
+
 .completed span {
     text-decoration: line-through;
     opacity: 0.6;
@@ -92,6 +96,7 @@ button:hover {
 }
 .delete-btn {
     background: #4f46e5;
+    display: none;
 }
 .delete-btn:hover {
     background: #1f2937;
