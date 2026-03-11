@@ -46,7 +46,7 @@ function updateStats() {
 
    totalTasks.textContent = tasks.length;
    completedTasks.textContent = completed.length;
-   pendingTasks.textContent = tasks.length - completedTasks.length;
+   pendingTasks.textContent = tasks.length - completed.length;
 }
 
 function createTask() {
