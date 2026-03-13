@@ -15,7 +15,7 @@ const button = document.getElementById("addTaskBtn");
 
 // Contenedor donde aparecerán las tareas
 const taskList = document.getElementById("taskList");
-
+//
 //Elementos de total de tareas
 const totalTasks = document.getElementById("totalTasks");
 const completedTasks = document.getElementById("completedTasks");
@@ -26,44 +26,53 @@ const progressTasks = document.getElementById("progress");
 const sortAZ = document.getElementById("sortAZ");
 const sortZA = document.getElementById("sortZA");
 
+//Modelo de datos
+let tasks = [];
+
+//Guardar en Local Storage
+function saveTasks() {
+   localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function loadTasks() {
+   const saved = localStorage.getItem("tasks");
+
+   if(saved) {
+      tasks = JSON.parse(saved);
+   }
+}
+
 /* ===============================
    2. ESCUCHAR EVENTO DEL BOTÓN
    =============================== */
 //Boton AZ
 sortAZ.addEventListener("click", function() {
    console.log("Boton AZ pressed")
-   const tasks = Array.from( document.querySelectorAll(".task-item") );
+   
 
    tasks.sort(function(a,b) {
-      const textA = a.querySelector("span").textContent.toLowerCase();
-      const textB = b.querySelector("span").textContent.toLowerCase();
+      const textA = a.text;
+      const textB = b.text;
       
       return textA.localeCompare(textB);
    });
 
-   taskList.innerHTML = "";
-
-   tasks.forEach(function(task) {
-      taskList.appendChild(task);
-   });
+   saveTasks();
+   renderTasks();
 
 });
 
 sortZA.addEventListener("click", function() {
-   const tasks = Array.from( document.querySelectorAll(".task-item"));
 
    tasks.sort(function(primerPalabra, segundaPalabra) {
-      const textA = primerPalabra.querySelector("span").textContent.toLowerCase();
-      const textB = segundaPalabra.querySelector("span").textContent.toLowerCase();
+      const textA = primerPalabra.text;
+      const textB = segundaPalabra.text;
 
       return textB.localeCompare(textA);
    });
 
-   taskList.innerHTML = "";
-
-   tasks.forEach(function(task){
-      taskList.appendChild(task);
-   });
+   saveTasks();
+   renderTasks();
 });
 
 /*
@@ -101,44 +110,51 @@ function updateStats() {
    progressTasks.textContent = porcentaje + "%"
 }
 
-function createTask() {
-   //Guardamos el texto que escribio el usuario
-    const taskText = input.value;
-    console.log(taskText);
+function renderTasks() {
 
-    if (taskText === "" ) return;
+   taskList.innerHTML = "";
 
-    //Crear elemento de tarea
+   tasks.forEach( function(task, index) {
+      console.log("Tasks Foreach - index: " + index)
+      //Crear elemento de tarea
+
+      
+
     const taskItem = document.createElement("div");
     taskItem.classList.add("task-item");
+
+    if(task.completed) {
+         taskItem.classList.add("completed")
+      }
 
     const taskLeft = document.createElement("div");
     taskLeft.classList.add("task-left");
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
 
     const span = document.createElement("span");
-    span.textContent = taskText;
+    span.textContent = task.text;
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Eliminar";
     deleteButton.classList.add("delete-btn");
 
     deleteButton.addEventListener("click", function() {
-      taskItem.remove();
-      updateStats();
+      tasks.splice(index, 1);
+
+      saveTasks();
+      renderTasks();
+      
     });
 
     checkbox.addEventListener("change", function() {
       taskItem.classList.toggle("completed")
+      tasks[index].completed = checkbox.checked;
 
-      if(checkbox.checked) {
-         taskList.appendChild(taskItem); 
-      } else {
-         taskList.prepend(taskItem);
-      }
-      updateStats();
+      saveTasks();
+      renderTasks();
     })
 
     //Estructura HTML de cada tarea
@@ -153,9 +169,32 @@ function createTask() {
 
     //Agregar la tarea al Dashboard
     taskList.appendChild(taskItem)
+   });
 
+   updateStats();
+   
+}
+
+function createTask() {
+   //Guardamos el texto que escribio el usuario
+    const taskText = input.value;
+    console.log(taskText);
+
+    if (taskText === "" ) return;
+
+    const newTask = {
+      text: taskText,
+      completed: false
+   };
+
+   tasks.push(newTask);
     //Limpiar input
     input.value = "";
 
-    updateStats();
+    saveTasks();
+    renderTasks();
 }
+
+//Inicializacion
+loadTasks();
+renderTasks();
