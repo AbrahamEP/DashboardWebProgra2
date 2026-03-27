@@ -141,11 +141,7 @@ function renderTasks() {
     deleteButton.classList.add("delete-btn");
 
     deleteButton.addEventListener("click", function() {
-      tasks.splice(index, 1);
-
-      saveTasks();
-      renderTasks();
-      
+      deleteTask(index);
     });
 
     checkbox.addEventListener("change", function() {
@@ -176,11 +172,14 @@ function toggleTask(index) {
    renderTasks();
 }
 
-function createTask() {
-   //Guardamos el texto que escribio el usuario
-    const taskText = input.value;
-    console.log(taskText);
+function deleteTask(index) {
+   tasks.splice(index, 1);
+   saveTasks();
+   renderTasks();
+}
 
+function addTask(taskText) {
+   //Guardamos el texto que escribio el usuario
     if (taskText === "" ) return;
 
     const newTask = {
@@ -189,11 +188,14 @@ function createTask() {
    };
 
    tasks.push(newTask);
-    //Limpiar input
-    input.value = "";
 
     saveTasks();
     renderTasks();
+}
+
+function createTask() {
+   addTask(input.value);
+   input.value = "";
 }
 
 //Inicializacion
